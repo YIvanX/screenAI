@@ -22,7 +22,6 @@ def restore_window():
     root.after(300, lambda: root.focus_force())
     
 def process_capture():
-    try:
         image_path = take_screenshot()
         markdown_result = analyze_image_and_summarize(image_path)
         save_analysis(markdown_result)
@@ -33,14 +32,6 @@ def process_capture():
             viewer.load_html(html_result)
 
         root.after(0, update_ui)
-
-    except Exception as e:
-        def show_error():
-            root.deiconify()
-            root.lift()
-            root.focus_force()
-            messagebox.showerror("Error", str(e))
-        root.after(0, show_error)
 
 def trigger_hotkey():
     play_capture_feedback()
